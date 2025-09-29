@@ -1,0 +1,44 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+build/
+dist/
+
+# IDE/settings
+.vscode/
+.idea/
+
+# Environment and secrets
+.env
+*.env
+
+# Databases and local state
+instance/
+*.db
+*.sqlite3
+wireone.db
+
+delivery.db
+
+# Migrations (optional ignore; uncomment if you don't want to commit)
+# migrations/
+
+# Test/coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

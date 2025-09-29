@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Orders - Delivery Management System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1><i class="fas fa-box"></i> Orders</h1>
+        <p class="text-muted">Orders for {{ target_date }}</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Warehouse</th>
+                                <th>Latitude</th>
+                                <th>Longitude</th>
+                                <th>Status</th>
+                                <th>Assigned Agent</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                            <tr>
+                                <td>{{ order.id }}</td>
+                                <td>{{ order.warehouse.name }}</td>
+                                <td>{{ "%.6f"|format(order.latitude) }}</td>
+                                <td>{{ "%.6f"|format(order.longitude) }}</td>
+                                <td>
+                                    {% if order.status == 'pending' %}
+                                        <span class="badge bg-warning">Pending</span>
+                                    {% elif order.status == 'assigned' %}
+                                        <span class="badge bg-success">Assigned</span>
+                                    {% elif order.status == 'deferred' %}
+                                        <span class="badge bg-danger">Deferred</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">{{ order.status.title() }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if order.assigned_agent %}
+                                        {{ order.assigned_agent.name }}
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

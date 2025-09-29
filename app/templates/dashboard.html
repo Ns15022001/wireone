@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Delivery Management System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+        <p class="text-muted">Overview of today's delivery operations</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-value">{{ total_warehouses }}</div>
+                <div class="metric-label">Warehouses</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-value">{{ total_agents }}</div>
+                <div class="metric-label">Total Agents</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-value">{{ active_agents_today }}</div>
+                <div class="metric-label">Active Today</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-value">{{ pending_orders + assigned_orders + deferred_orders }}</div>
+                <div class="metric-label">Total Orders</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-value status-pending">{{ pending_orders }}</div>
+                <div class="metric-label">Pending Orders</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-value status-assigned">{{ assigned_orders }}</div>
+                <div class="metric-label">Assigned Orders</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-value status-deferred">{{ deferred_orders }}</div>
+                <div class="metric-label">Deferred Orders</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-value">₹{{ "{:,}".format(total_earnings) }}</div>
+                <div class="metric-label">Total Earnings</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-cogs"></i> Operations</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('checkin_agents') }}">
+                    <input type="hidden" name="date" value="{{ current_date.isoformat() }}">
+                    <button type="submit" class="btn btn-primary mb-2">
+                        <i class="fas fa-user-check"></i> Check In All Agents
+                    </button>
+                </form>
+                
+                <form method="POST" action="{{ url_for('run_allocation') }}">
+                    <input type="hidden" name="date" value="{{ current_date.isoformat() }}">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-route"></i> Run Allocation
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-line"></i> Today's Summary</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <strong>Orders Assigned:</strong><br>
+                        <span class="text-primary">{{ total_orders_assigned }}</span>
+                    </div>
+                    <div class="col-6">
+                        <strong>Total Distance:</strong><br>
+                        <span class="text-primary">{{ "%.1f"|format(total_km) }} km</span>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-6">
+                        <strong>Total Earnings:</strong><br>
+                        <span class="text-success">₹{{ "{:,}".format(total_earnings) }}</span>
+                    </div>
+                    <div class="col-6">
+                        <strong>Avg per Agent:</strong><br>
+                        <span class="text-info">₹{{ "{:,}".format(avg_earnings_per_agent) }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

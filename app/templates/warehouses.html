@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Warehouses - Delivery Management System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1><i class="fas fa-warehouse"></i> Warehouses</h1>
+        <p class="text-muted">Warehouse locations and information</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Latitude</th>
+                                <th>Longitude</th>
+                                <th>Location</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for warehouse in warehouses %}
+                            <tr>
+                                <td>{{ warehouse.id }}</td>
+                                <td><strong>{{ warehouse.name }}</strong></td>
+                                <td>{{ "%.6f"|format(warehouse.latitude) }}</td>
+                                <td>{{ "%.6f"|format(warehouse.longitude) }}</td>
+                                <td>
+                                    <a href="https://www.google.com/maps?q={{ warehouse.latitude }},{{ warehouse.longitude }}" 
+                                       target="_blank" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-map-marker-alt"></i> View on Map
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Assignments - Delivery Management System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1><i class="fas fa-route"></i> Assignments</h1>
+        <p class="text-muted">Agent assignments for {{ target_date }}</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Agent</th>
+                                <th>Warehouse</th>
+                                <th>Orders</th>
+                                <th>Distance (KM)</th>
+                                <th>Minutes</th>
+                                <th>Earnings</th>
+                                <th>Rate per Order</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for assignment in assignments %}
+                            <tr>
+                                <td><strong>{{ assignment.agent.name }}</strong></td>
+                                <td>{{ assignment.warehouse.name }}</td>
+                                <td>{{ assignment.orders_count }}</td>
+                                <td>{{ "%.1f"|format(assignment.total_km) }}</td>
+                                <td>{{ assignment.total_minutes }}</td>
+                                <td>₹{{ "{:,}".format(assignment.earnings) }}</td>
+                                <td>
+                                    {% if assignment.orders_count > 0 %}
+                                        ₹{{ assignment.earnings // assignment.orders_count }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

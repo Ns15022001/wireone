@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Metrics - Delivery Management System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1><i class="fas fa-chart-bar"></i> Metrics</h1>
+        <p class="text-muted">Performance metrics for {{ target_date }}</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-value">{{ total_orders }}</div>
+                <div class="metric-label">Total Orders</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-value">{{ "%.1f"|format(total_km) }}</div>
+                <div class="metric-label">Total KM</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-value">₹{{ "{:,}".format(total_earnings) }}</div>
+                <div class="metric-label">Total Earnings</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-value">{{ overall_fairness }}</div>
+                <div class="metric-label">Fairness (Coeff. of Variation)</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-value status-deferred">{{ deferred }}</div>
+                <div class="metric-label">Deferred Orders</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-warehouse"></i> Warehouse Performance</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Warehouse</th>
+                                <th>Orders</th>
+                                <th>Distance (KM)</th>
+                                <th>Minutes</th>
+                                <th>Earnings</th>
+                                <th>Agents</th>
+                                <th>Fairness CV</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for wh_id, stats in warehouse_stats.items() %}
+                            <tr>
+                                <td><strong>{{ stats.name }}</strong></td>
+                                <td>{{ stats.orders }}</td>
+                                <td>{{ "%.1f"|format(stats.km) }}</td>
+                                <td>{{ stats.minutes }}</td>
+                                <td>₹{{ "{:,}".format(stats.earnings) }}</td>
+                                <td>{{ stats.agents }}</td>
+                                <td>{{ stats.fairness_cv }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
